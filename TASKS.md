@@ -80,8 +80,8 @@ postmortem-ai/
 - [x] Create GitHub repo `postmortem-ai` (public) with a README, a `.gitignore` (Python) and an MIT license
 - [x] Create the folder structure above
 - [x] Set up a Python virtual environment and `requirements.txt` (`anthropic`, `streamlit`, `pandas`, `plotly`, `python-dotenv`)
-- [ ] Get an LLM API key and store it in `.env`
-- [ ] Add `.env` to `.gitignore` and create `.env.example` with placeholder values
+- [x] Get an LLM API key and store it in `.env`
+- [x] Add `.env` to `.gitignore` and create `.env.example` with placeholder values
 - [ ] Install Docker (needed for the OpenTelemetry Demo)
 - [ ] Create a free Slack workspace for game days
 
