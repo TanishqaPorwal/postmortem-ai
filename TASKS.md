@@ -77,9 +77,9 @@ postmortem-ai/
 
 ## ⚙️ Day 0: Setup (≈1 hr, do before Day 1)
 
-- [ ] Create GitHub repo `postmortem-ai` (public) with a README, a `.gitignore` (Python) and an MIT license
-- [ ] Create the folder structure above
-- [ ] Set up a Python virtual environment and `requirements.txt` (`anthropic`, `streamlit`, `pandas`, `plotly`, `python-dotenv`)
+- [x] Create GitHub repo `postmortem-ai` (public) with a README, a `.gitignore` (Python) and an MIT license
+- [x] Create the folder structure above
+- [x] Set up a Python virtual environment and `requirements.txt` (`anthropic`, `streamlit`, `pandas`, `plotly`, `python-dotenv`)
 - [ ] Get an LLM API key and store it in `.env`
 - [ ] Add `.env` to `.gitignore` and create `.env.example` with placeholder values
 - [ ] Install Docker (needed for the OpenTelemetry Demo)
