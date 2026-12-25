@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PostmortemExtraction",
+  "description": "Structured fields extracted from one public postmortem. Used for both hand labels (data/labels.csv) and LLM extraction (src/miner.py), so the two can be compared field by field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "root_cause_category",
+    "trigger",
+    "detection_method",
+    "duration_minutes",
+    "customer_impact",
+    "action_items"
+  ],
+  "properties": {
+    "root_cause_category": {
+      "type": "string",
+      "enum": ["deploy", "config", "capacity", "dependency", "hardware", "human_error", "other"],
+      "description": "The single underlying cause, not the symptom. deploy = a code/binary release introduced the fault. config = a configuration or data change (flags, DNS, routing, certs) caused it. capacity = load exceeded resources (traffic spike, resource exhaustion, quota). dependency = a third-party or upstream internal service failed. hardware = physical failure (disk, network gear, power, datacenter). human_error = a manual operator action (mistyped command, wrong host) with no deploy/config pipeline involved. other = none of the above fits. If several apply, pick the earliest link in the causal chain."
+    },
+    "trigger": {
+      "type": "string",
+      "description": "One sentence: the specific event that started the incident (e.g. 'A config push removed the minimum-healthy-hosts setting for the DNS resolver fleet'). Paraphrase the postmortem; do not add facts it does not state."
+    },
+    "detection_method": {
+      "type": "string",
+      "enum": ["alert", "customer", "engineer", "unknown"],
+      "description": "How the team first learned of the incident. alert = automated monitoring/paging. customer = customer reports, support tickets, social media. engineer = a human noticed it during unrelated work. Use 'alert' only if monitoring or paging is explicitly mentioned. If detection is not stated but the text implies an option, pick that option. unknown = the postmortem gives no evidence of how the incident was detected; do not guess."
+    },
+    "duration_minutes": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Minutes from start of customer impact to full recovery. Convert hours/timestamps to minutes. null if the postmortem gives no duration and it cannot be computed from timestamps."
+    },
+    "customer_impact": {
+      "type": "string",
+      "description": "One sentence on what customers experienced and how widely (e.g. 'In-VPC DNS lookups failed for EC2 instances in the Seoul region')."
+    },
+    "action_items": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Follow-up remediations the postmortem commits to, one short phrase each. Empty list if none are stated."
+    }
+  }
+}

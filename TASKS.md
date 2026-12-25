@@ -82,8 +82,8 @@ postmortem-ai/
 - [x] Set up a Python virtual environment and `requirements.txt` (`anthropic`, `streamlit`, `pandas`, `plotly`, `python-dotenv`)
 - [x] Get an LLM API key and store it in `.env`
 - [x] Add `.env` to `.gitignore` and create `.env.example` with placeholder values
-- [ ] Install Docker (needed for the OpenTelemetry Demo)
-- [ ] Create a free Slack workspace for game days
+- [x] Install Docker (needed for the OpenTelemetry Demo)
+- [x] Create a free Slack workspace for game days
 
 ---
 
@@ -98,30 +98,30 @@ postmortem-ai/
 - [ ] Write interview notes and key quotes in `docs/user_research.md`
 
 ### PRD (`docs/PRD.md`)
-- [ ] Problem statement, with evidence links and interview quotes
-- [ ] User personas: on-call engineer (Part A), engineering manager or SRE lead (Part B)
-- [ ] Goals:
-  - [ ] Drafting time reduced by 50% or more
-  - [ ] Hallucination rate under 5%
-- [ ] Non-goals: live Slack bot, auto-publishing, PagerDuty integration
-- [ ] Success metrics:
-  - [ ] Fact recall
-  - [ ] Hallucination rate
-  - [ ] Root-cause accuracy
-  - [ ] Field extraction accuracy
-- [ ] Risks:
-  - [ ] Hallucinated root causes
-  - [ ] Over-trust in AI drafts
-  - [ ] Privacy of incident data
+- [ ] Problem statement, with evidence links and interview quotes (evidence links done; add quotes after interviews)
+- [x] User personas: on-call engineer (Part A), engineering manager or SRE lead (Part B)
+- [x] Goals:
+  - [x] Drafting time reduced by 50% or more
+  - [x] Hallucination rate under 5%
+- [x] Non-goals: live Slack bot, auto-publishing, PagerDuty integration
+- [x] Success metrics:
+  - [x] Fact recall
+  - [x] Hallucination rate
+  - [x] Root-cause accuracy
+  - [x] Field extraction accuracy
+- [x] Risks:
+  - [x] Hallucinated root causes
+  - [x] Over-trust in AI drafts
+  - [x] Privacy of incident data
 
 ### Data collection
-- [ ] Collect 50 public postmortems into `data/postmortems/` as `.txt` files
-  - [ ] [danluu/post-mortems](https://github.com/danluu/post-mortems)
-  - [ ] Cloudflare blog incident write-ups
-  - [ ] AWS Post-Event Summaries
-  - [ ] GitHub availability reports
-  - [ ] Google Cloud status incident reports
-- [ ] Record the source URL for each postmortem in `data/postmortems/sources.csv`
+- [x] Collect 50 public postmortems into `data/postmortems/` as `.txt` files
+  - [x] [danluu/post-mortems](https://github.com/danluu/post-mortems)
+  - [x] Cloudflare blog incident write-ups
+  - [x] AWS Post-Event Summaries
+  - [x] GitHub availability reports
+  - [x] Google Cloud status incident reports
+- [x] Record the source URL for each postmortem in `data/postmortems/sources.csv`
 - [ ] Schedule game day #1 (Day 3) and game day #2 (Day 4) with 2–3 friends
 
 **✅ Day 1 Deliverables:** PRD, interview notes, 50 postmortems saved
@@ -131,16 +131,16 @@ postmortem-ai/
 ## 📅 Day 2: Labels & Test Data
 
 ### Extraction schema
-- [ ] Define the schema in `src/prompts/schema.json`:
+- [x] Define the schema in `src/prompts/schema.json`:
   ```
   root_cause_category: deploy | config | capacity | dependency | hardware | human_error | other
   trigger: string
-  detection_method: alert | customer | engineer
+  detection_method: alert | customer | engineer | unknown
   duration_minutes: int
   customer_impact: string
   action_items: list[string]
   ```
-- [ ] Hand-label 30 of the 50 postmortems and save them to `data/labels.csv`
+- [x] Hand-label 30 of the 50 postmortems and save them to `data/labels.csv`
 
 ### Synthetic incident threads
 - [ ] Pick 15 labeled postmortems to use as answer keys
